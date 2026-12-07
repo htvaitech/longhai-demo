@@ -442,13 +442,14 @@ button, input, select, textarea {
 
 .lh-nav__toggle {
   display: none;
-  min-height: 44px;
+  min-height: 40px;
   border: 1.5px solid var(--lh-navy);
   background: #fff;
   color: var(--lh-navy);
-  padding: 8px 14px;
+  padding: 8px 12px;
   border-radius: 6px;
   font-weight: 700;
+  white-space: nowrap;
   cursor: pointer;
 }
 
@@ -1454,11 +1455,41 @@ button, input, select, textarea {
 
 @media (max-width: 767.98px) {
   .lh-hero {
-    aspect-ratio: 16 / 10;
-    min-height: 290px;
+    aspect-ratio: auto;
+    min-height: 0;
+    max-height: none;
+  }
+  .lh-hero__slide.is-active {
+    position: relative;
+  }
+  .lh-hero__img {
+    position: absolute;
+    inset: 0;
+  }
+  .lh-hero__slide::after {
+    background: linear-gradient(180deg, rgba(0, 56, 130, 0.78) 0%, rgba(0, 56, 130, 0.65) 100%);
   }
   .lh-hero__content {
-    padding: 20px;
+    position: relative;
+    padding: 20px 18px 46px;
+    max-width: 100%;
+  }
+  .lh-hero__title {
+    font-size: 1.25rem;
+    margin-bottom: 6px;
+  }
+  .lh-hero__desc {
+    font-size: 0.875rem;
+    margin-bottom: 14px;
+  }
+  .lh-hero__actions .lh-btn {
+    min-height: 40px;
+    padding: 8px 14px;
+    font-size: 0.875rem;
+  }
+  .lh-hero__controls {
+    right: 16px;
+    bottom: 14px;
   }
   .lh-quickbar {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1474,6 +1505,10 @@ button, input, select, textarea {
 }
 
 @media (max-width: 575.98px) {
+  .lh-nav__cta {
+    padding: 8px 12px;
+    font-size: 0.8125rem;
+  }
   .lh-search {
     flex-wrap: wrap;
   }
