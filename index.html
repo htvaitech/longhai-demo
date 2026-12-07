@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="vi-VN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trang Thông tin Điện tử Xã Long Hải - Thành phố Hồ Chí Minh</title>
+  <meta name="description" content="Cổng thông tin điện tử UBND Xã Long Hải, TP. Hồ Chí Minh — Menu 2 cấp chuẩn thành phố, kết nối Dịch vụ công trực tuyến xalonghai.vn, sắc nét bản sắc xứ biển Long Hải.">
+  <link rel="icon" href="assets/img/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Bỏ qua đến nội dung chính</a>
+
+  <!-- 1. TOP UTILITY BAR -->
+  <div class="lh-topbar">
+    <div class="lh-container lh-topbar__inner">
+      <div class="lh-topbar__left">
+        <span id="lh-current-date">Thứ Hai, 07/12/2026</span>
+        <span class="lh-weather-pill" title="Thông tin thời tiết biển khu vực Long Hải">
+          <svg class="lh-icon" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;"><path d="M2 12h20M4 17c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2M12 2v2M4.93 4.93l1.41 1.41M19.07 4.93l-1.41 1.41M8 12a4 4 0 0 1 8 0"/></svg>
+          Long Hải: <strong>28°C</strong> • Biển êm, gió Đông Nam cấp 3
+        </span>
+      </div>
+      <div class="lh-topbar__right">
+        <a class="lh-topbar__link" href="https://hochiminhcity.gov.vn/" target="_blank" rel="noopener noreferrer">Cổng TTĐT TP.HCM</a>
+        <a class="lh-topbar__link" href="https://1022.tphcm.gov.vn/" target="_blank" rel="noopener noreferrer">Tổng đài 1022</a>
+        <a class="lh-topbar__link" href="https://demo-longhai.hochiminhcity.gov.vn/vi/web/xa-long-hai/so-do-trang.html">Sơ đồ trang</a>
+        <div class="lh-font-controls" aria-label="Điều chỉnh cỡ chữ">
+          <button type="button" class="lh-font-btn" id="btn-font-dec" title="Thu nhỏ chữ">A-</button>
+          <button type="button" class="lh-font-btn" id="btn-font-reset" title="Cỡ chữ mặc định">A</button>
+          <button type="button" class="lh-font-btn" id="btn-font-inc" title="Phóng to chữ">A+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. HEADER & FIELD-FILTERED SEARCH -->
+  <header class="lh-header">
+    <div class="lh-container lh-header__inner">
+      <a href="index.html" class="lh-brand">
+        <img src="assets/img/logo-header.png" alt="Quốc huy / Biểu trưng Xã Long Hải" class="lh-brand__logo">
+        <div>
+          <p class="lh-brand__eyebrow">Ủy ban nhân dân Thành phố Hồ Chí Minh</p>
+          <h1 class="lh-brand__title">TRANG THÔNG TIN ĐIỆN TỬ XÃ LONG HẢI</h1>
+          <p class="lh-brand__sub">Công khai • Minh bạch • Phục vụ nhân dân &amp; phát triển kinh tế biển</p>
+        </div>
+      </a>
+
+      <form class="lh-search" id="lh-search-form" role="search" aria-label="Tìm kiếm thông tin theo lĩnh vực">
+        <select class="lh-search__select" id="lh-search-scope" aria-label="Chọn lĩnh vực tìm kiếm">
+          <option value="all">Tất cả lĩnh vực</option>
+          <option value="tthc">Thủ tục hành chính (xalonghai.vn)</option>
+          <option value="dat-dai">Đất đai – Xây dựng – Môi trường</option>
+          <option value="tu-phap">Tư pháp – Hộ tịch</option>
+          <option value="kinh-te">Kinh tế – Ngư nghiệp – Du lịch</option>
+          <option value="van-hoa">Văn hóa – Xã hội</option>
+        </select>
+        <input type="search" class="lh-search__input" id="lh-search-query" placeholder="Nhập từ khóa (VD: khai sinh, đất đai, cấp phép...)" required>
+        <button type="submit" class="lh-search__btn">
+          <svg class="lh-icon" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          Tìm kiếm
+        </button>
+      </form>
+    </div>
+  </header>
+
+  <!-- 3. STICKY 2-LEVEL NAVIGATION (Menu 2 cấp chuẩn TP.HCM) -->
+  <nav class="lh-nav" aria-label="Điều hướng chính 2 cấp">
+    <div class="lh-container lh-nav__inner">
+      <button type="button" class="lh-nav__toggle" id="lh-nav-toggle" aria-expanded="false" aria-controls="lh-nav-list">
+        <svg class="lh-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        Danh mục
+      </button>
+
+      <ul class="lh-nav__list" id="lh-nav-list">
+        <li class="lh-nav__item">
+          <a href="index.html" class="lh-nav__link is-active">Trang chủ</a>
+        </li>
+
+        <!-- Cấp 1: Giới thiệu -->
+        <li class="lh-nav__item lh-nav__item--has-sub">
+          <a href="https://demo-longhai.hochiminhcity.gov.vn/vi/gioi-thieu.html" class="lh-nav__link" aria-haspopup="true" aria-expanded="false">
+            Giới thiệu
+            <svg class="lh-icon lh-nav__chevron" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </a>
+          <ul class="lh-submenu">
+            <li><a href="https://demo-longhai.hochiminhcity.gov.vn/vi/gioi-thieu.html">Tổng quan Xã Long Hải <span>→</span></a></li>
+            <li><a href="#ban-sac-dia-phuong">Bản sắc xứ biển &amp; Dinh Cô <span>→</span></a></li>
+            <li><a href="https://demo-longhai.hochiminhcity.gov.vn/vi/hoat-dong-khu-pho.html">Hoạt động Ấp / Khu dân cư <span>→</span></a></li>
+            <li><a href="https://demo-longhai.hochiminhcity.gov.vn/vi/trang-lien-he.html">Tổ chức chính quyền &amp; Liên hệ <span>→</span></a></li>
+          </ul>
+        </li>
+
+        <!-- Cấp 1: Tin tức - Sự kiện (đủ các mục con của thành phố) -->
+        <li class="lh-nav__item lh-nav__item--has-sub">
+          <a href="https://demo-longhai.hochiminhcity.gov.vn/vi/tin-t%E1%BB%A9c-s%E1%BB%B1-ki%C3%AAn.html" class="lh-nav__link" aria-haspopup="true" aria-expanded="false">
+            Tin tức - Sự kiện
+            <svg class="lh-icon lh-nav__chevron" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </a>
+          <ul class="lh-submenu">
+            <li><a href="https://demo-longhai.hochiminhcity.gov.vn/vi/chinh-tri-xa-hoi.html">Chính trị – Xã hội <span>→</span></a></li>
+            <li><a href="https://demo-longhai.hochiminhcity.gov.vn/vi/kinh-te-tai-chinh.html">Kinh tế – Tài chính – Nghề cá <span>→</span></a></li>
+            <li><a href="https://demo-longhai.hochiminhcity.gov.vn/vi/giao-duc-y-te.html">Giáo dục – Y tế <span>→</span></a></li>
+            <li><a href="https://demo-longhai.hochiminhcity.gov.vn/vi/dat-dai-xay-dung-moi-truong.html">Đất đai – Xây dựng – Môi trường <span>→</span></a></li>
+            <li><a href="https://demo-longhai.hochiminhcity.gov.vn/vi/an-ninh-quoc-phong.html">An ninh – Quốc phòng <span>→</span></a></li>
+            <li><a href="https://demo-longhai.hochiminhcity.gov.vn/vi/chi-dao-dieu-hanh.html">Chỉ đạo – Điều hành <span>→</span></a></li>
+          </ul>
+        </li>
+
+        <!-- Cấp 1: Thủ tục hành chính -->
+        <li class="lh-nav__item lh-nav__item--has-sub">
+          <a href="https://demo-longhai.hochiminhcity.gov.vn/vi/thu-tuc-hanh-chinh.html" class="lh-nav__link" aria-haspopup="true" aria-expanded="false">
+            Thủ tục hành chính
+            <svg class="lh-icon lh-nav__chevron" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </a>
+          <ul class="lh-submenu">
+            <li><a href="https://xalonghai.vn/" target="_blank" rel="noopener noreferrer">Dịch vụ công Xã Long Hải (xalonghai.vn) <span>↗</span></a></li>
+            <li><a href="https://dichvucong.gov.vn/" target="_blank" rel="noopener noreferrer">Cổng Dịch vụ công Quốc gia <span>↗</span></a></li>
+            <li><a href="https://demo-longhai.hochiminhcity.gov.vn/vi/cac-quyet-dinh-cong-bo-tthc.html">Các quyết định công bố TTHC <span>→</span></a></li>
+            <li><a href="https://demo-longhai.hochiminhcity.gov.vn/vi/dau-moi-tiep-nhan.html">Đầu mối tiếp nhận &amp; Một cửa <span>→</span></a></li>
+          </ul>
+        </li>
+
+        <!-- Cấp 1: Công khai - Minh bạch -->
+        <li class="lh-nav__item lh-nav__item--has-sub">
+          <a href="#cong-khai-minh-bach" class="lh-nav__link" aria-haspopup="true" aria-expanded="false">
+            Công khai – Minh bạch
+            <svg class="lh-icon lh-nav__chevron" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </a>
+          <ul class="lh-submenu">
+            <li><a href="https://demo-longhai.hochiminhcity.gov.vn/vi/danh-m%E1%BB%A5c-th%C3%B4ng-tin-c%C3%B4ng-khai.html">Danh mục thông tin công khai <span>→</span></a></li>
+            <li><a href="https://demo-longhai.hochiminhcity.gov.vn/vi/tiep-can-thong-tin.html">Tiếp cận thông tin <span>→</span></a></li>
+            <li><a href="https://demo-longhai.hochiminhcity.gov.vn/vi/chinh-sach-phap-luat.html">Chính sách – Pháp luật <span>→</span></a></li>
+            <li><a href="https://demo-longhai.hochiminhcity.gov.vn/vi/chuyen-doi-so.html">Chuyển đổi số địa phương <span>→</span></a></li>
+          </ul>
+        </li>
+
+        <!-- Cấp 1: Công dân & Doanh nghiệp -->
+        <li class="lh-nav__item lh-nav__item--has-sub">
+          <a href="https://demo-longhai.hochiminhcity.gov.vn/vi/cong-dan.html" class="lh-nav__link" aria-haspopup="true" aria-expanded="false">
+            Công dân &amp; Doanh nghiệp
+            <svg class="lh-icon lh-nav__chevron" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </a>
+          <ul class="lh-submenu">
+            <li><a href="https://demo-longhai.hochiminhcity.gov.vn/vi/cong-dan.html">Chuyên mục Công dân <span>→</span></a></li>
+            <li><a href="https://demo-longhai.hochiminhcity.gov.vn/vi/doanh-nghiep.html">Chuyên mục Doanh nghiệp <span>→</span></a></li>
+            <li><a href="#phan-anh-kien-nghi">Phản ánh kiến nghị &amp; Thăm dò ý kiến <span>→</span></a></li>
+            <li><a href="https://demo-longhai.hochiminhcity.gov.vn/vi/trang-lien-he.html">Liên hệ &amp; Danh bạ cơ quan <span>→</span></a></li>
+          </ul>
+        </li>
+      </ul>
+
+      <a href="https://xalonghai.vn/" target="_blank" rel="noopener noreferrer" class="lh-nav__cta">
+        Dịch vụ công trực tuyến
+        <svg class="lh-icon" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;"><path d="M7 17 17 7M7 7h10v10"/></svg>
+      </a>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <!-- 4. HERO SLIDER (Crisp Sea Photo + High-Contrast Text) -->
+    <section class="lh-hero-wrap" aria-label="Tiêu điểm Xã Long Hải">
+      <div class="lh-container">
+        <div class="lh-hero" id="lh-hero">
+          <article class="lh-hero__slide is-active">
+            <img src="assets/img/hero-1.webp" alt="Toàn cảnh bờ biển Xã Long Hải, Thành phố Hồ Chí Minh" class="lh-hero__img">
+            <div class="lh-hero__content">
+              <span class="lh-hero__badge">Chính quyền số • Phục vụ nhân dân</span>
+              <h2 class="lh-hero__title">Kết nối Dịch vụ công trực tuyến Xã Long Hải</h2>
+              <p class="lh-hero__desc">Nộp hồ sơ trực tuyến, tra cứu tiến độ giải quyết và đặt lịch hẹn tại Trung tâm Phục vụ hành chính công mọi lúc, mọi nơi.</p>
+              <div class="lh-hero__actions">
+                <a href="https://xalonghai.vn/" target="_blank" rel="noopener noreferrer" class="lh-btn lh-btn--accent">
+                  Truy cập xalonghai.vn
+                  <svg class="lh-icon" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                </a>
+                <a href="#phan-anh-kien-nghi" class="lh-btn lh-btn--glass">Gửi phản ánh – Kiến nghị</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="lh-hero__slide">
+            <img src="assets/img/hero-2.webp" alt="Lễ hội Dinh Cô Xã Long Hải rực rỡ sắc màu" class="lh-hero__img">
+            <div class="lh-hero__content">
+              <span class="lh-hero__badge">Công khai • Minh bạch</span>
+              <h2 class="lh-hero__title">Chính quyền kiến tạo, đồng hành cùng người dân &amp; doanh nghiệp</h2>
+              <p class="lh-hero__desc">Công khai ngân sách, quy hoạch, dự án đầu tư và lắng nghe kiến nghị về trật tự đô thị, môi trường, thủ tục hành chính.</p>
+              <div class="lh-hero__actions">
+                <a href="#cong-khai-minh-bach" class="lh-btn lh-btn--accent">Xem thông tin công khai</a>
+                <a href="https://demo-longhai.hochiminhcity.gov.vn/vi/chi-dao-dieu-hanh.html" class="lh-btn lh-btn--glass">Văn bản chỉ đạo điều hành</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="lh-hero__slide">
+            <img src="assets/img/hero-3.webp" alt="Cung đường ven biển Long Hải" class="lh-hero__img">
+            <div class="lh-hero__content">
+              <span class="lh-hero__badge">Bản sắc đô thị biển</span>
+              <h2 class="lh-hero__title">Long Hải – Đô thị biển giàu truyền thống văn hóa &amp; kinh tế thủy sản</h2>
+              <p class="lh-hero__desc">Phát huy giá trị Di tích Dinh Cô, làng nghề truyền thống và du lịch biển xanh – sạch – đẹp trong không gian phát triển TP. Hồ Chí Minh.</p>
+              <div class="lh-hero__actions">
+                <a href="#ban-sac-dia-phuong" class="lh-btn lh-btn--accent">Khám phá Long Hải</a>
+                <a href="https://demo-longhai.hochiminhcity.gov.vn/vi/gioi-thieu.html" class="lh-btn lh-btn--glass">Tổng quan địa phương</a>
+              </div>
+            </div>
+          </article>
+
+          <div class="lh-hero__controls" aria-label="Chuyển slide">
+            <button type="button" class="lh-hero__dot is-active" data-slide="0" aria-label="Slide 1"></button>
+            <button type="button" class="lh-hero__dot" data-slide="1" aria-label="Slide 2"></button>
+            <button type="button" class="lh-hero__dot" data-slide="2" aria-label="Slide 3"></button>
+          </div>
+        </div>
+
+        <!-- 5. QUICK-SERVICE BAR -->
+        <div class="lh-quickbar" aria-label="Tiện ích hành chính công nhanh">
+          <a href="https://xalonghai.vn/" target="_blank" rel="noopener noreferrer" class="lh-quickcard lh-quickcard--highlight">
+            <div class="lh-quickcard__icon">
+              <svg class="lh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+            </div>
+            <div>
+              <h3 class="lh-quickcard__title">Nộp hồ sơ trực tuyến</h3>
+              <p class="lh-quickcard__sub">Cổng DVC xalonghai.vn</p>
+            </div>
+          </a>
+          <a href="https://xalonghai.vn/" target="_blank" rel="noopener noreferrer" class="lh-quickcard">
+            <div class="lh-quickcard__icon">
+              <svg class="lh-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </div>
+            <div>
+              <h3 class="lh-quickcard__title">Tra cứu hồ sơ</h3>
+              <p class="lh-quickcard__sub">Theo dõi tiến độ xử lý</p>
+            </div>
+          </a>
+          <a href="https://demo-longhai.hochiminhcity.gov.vn/vi/cac-quyet-dinh-cong-bo-tthc.html" class="lh-quickcard">
+            <div class="lh-quickcard__icon">
+              <svg class="lh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h6"/></svg>
+            </div>
+            <div>
+              <h3 class="lh-quickcard__title">Bộ thủ tục hành chính</h3>
+              <p class="lh-quickcard__sub">Quyết định công bố TTHC</p>
+            </div>
+          </a>
+          <a href="#phan-anh-kien-nghi" class="lh-quickcard">
+            <div class="lh-quickcard__icon">
+              <svg class="lh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <div>
+              <h3 class="lh-quickcard__title">Phản ánh kiến nghị</h3>
+              <p class="lh-quickcard__sub">Có mã theo dõi tiến độ</p>
+            </div>
+          </a>
+          <a href="https://demo-longhai.hochiminhcity.gov.vn/vi/dau-moi-tiep-nhan.html" class="lh-quickcard">
+            <div class="lh-quickcard__icon">
+              <svg class="lh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div>
+              <h3 class="lh-quickcard__title">Đầu mối tiếp nhận</h3>
+              <p class="lh-quickcard__sub">Danh bạ &amp; Bộ phận Một cửa</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PHÂN NHÓM THEO ĐỐI TƯỢNG -->
+    <section class="lh-section">
+      <div class="lh-container">
+        <div class="lh-section__head">
+          <div>
+            <p class="lh-section__eyebrow">Lấy người dân làm trung tâm</p>
+            <h2 class="lh-section__title">Tiện ích theo nhóm đối tượng</h2>
+          </div>
+          <a href="https://xalonghai.vn/" target="_blank" rel="noopener noreferrer" class="lh-more-link">Mở Cổng Dịch vụ công xalonghai.vn →</a>
+        </div>
+
+        <div class="lh-audience-grid">
+          <div class="lh-audience-card lh-audience-card--citizen">
+            <div class="lh-audience-card__head">
+              <div class="lh-audience-card__icon">
+                <svg class="lh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </div>
+              <h3 class="lh-audience-card__title">Dành cho Công dân</h3>
+            </div>
+            <p class="lh-audience-card__desc">Các thủ tục thiết yếu về hộ tịch, đất đai, chính sách an sinh xã hội.</p>
+            <ul class="lh-audience-links">
+              <li><a href="https://xalonghai.vn/" target="_blank" rel="noopener noreferrer"><span>Đăng ký khai sinh, kết hôn, khai tử</span><span>↗</span></a></li>
+              <li><a href="https://demo-longhai.hochiminhcity.gov.vn/vi/dat-dai-xay-dung-moi-truong.html"><span>Thủ tục Đất đai – Xây dựng – Môi trường</span><span>→</span></a></li>
+              <li><a href="https://demo-longhai.hochiminhcity.gov.vn/vi/cong-dan.html"><span>Chính sách an sinh &amp; Giáo dục – Y tế</span><span>→</span></a></li>
+            </ul>
+          </div>
+
+          <div class="lh-audience-card lh-audience-card--biz">
+            <div class="lh-audience-card__head">
+              <div class="lh-audience-card__icon">
+                <svg class="lh-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg>
+              </div>
+              <h3 class="lh-audience-card__title">Doanh nghiệp &amp; Hộ kinh doanh</h3>
+            </div>
+            <p class="lh-audience-card__desc">Hỗ trợ đăng ký kinh doanh, đấu thầu, quy hoạch và đầu tư tại địa phương.</p>
+            <ul class="lh-audience-links">
+              <li><a href="https://xalonghai.vn/" target="_blank" rel="noopener noreferrer"><span>Đăng ký hộ kinh doanh cá thể</span><span>↗</span></a></li>
+              <li><a href="https://demo-longhai.hochiminhcity.gov.vn/vi/danh-m%E1%BB%A5c-th%C3%B4ng-tin-c%C3%B4ng-khai.html"><span>Thông tin Đấu thầu – Mua sắm công</span><span>→</span></a></li>
+              <li><a href="https://demo-longhai.hochiminhcity.gov.vn/vi/doanh-nghiep.html"><span>Môi trường đầu tư &amp; Hỗ trợ doanh nghiệp</span><span>→</span></a></li>
+            </ul>
+          </div>
+
+          <div class="lh-audience-card lh-audience-card--coast">
+            <div class="lh-audience-card__head">
+              <div class="lh-audience-card__icon">
+                <svg class="lh-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="3"/><line x1="12" y1="22" x2="12" y2="8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/></svg>
+              </div>
+              <h3 class="lh-audience-card__title">Ngư dân &amp; Du khách</h3>
+            </div>
+            <p class="lh-audience-card__desc">Thông tin nghề cá, du lịch biển, lễ hội Dinh Cô và an toàn hàng hải.</p>
+            <ul class="lh-audience-links">
+              <li><a href="https://demo-longhai.hochiminhcity.gov.vn/vi/kinh-te-tai-chinh.html"><span>Kinh tế biển &amp; Hỗ trợ ngư dân vươn khơi</span><span>→</span></a></li>
+              <li><a href="#ban-sac-dia-phuong"><span>Điểm đến du lịch &amp; Lễ hội Dinh Cô</span><span>→</span></a></li>
+              <li><a href="https://demo-longhai.hochiminhcity.gov.vn/vi/an-ninh-quoc-phong.html"><span>An ninh trật tự &amp; Cảnh báo thiên tai</span><span>→</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. TIN TỨC & HỆ THỐNG VĂN BẢN CHỈ ĐẠO ĐIỀU HÀNH -->
+    <section class="lh-section lh-section--alt">
+      <div class="lh-container">
+        <div class="lh-section__head">
+          <div>
+            <p class="lh-section__eyebrow">Cập nhật hoạt động địa phương</p>
+            <h2 class="lh-section__title">Tin tức – Sự kiện &amp; Hệ thống văn bản</h2>
+          </div>
+          <a href="https://demo-longhai.hochiminhcity.gov.vn/vi/tin-t%E1%BB%A9c-s%E1%BB%B1-ki%C3%AAn.html" class="lh-more-link">Xem tất cả tin tức →</a>
+        </div>
+
+        <div class="lh-news-layout">
+          <div class="lh-news-grid">
+            <article class="lh-news-card lh-news-card--featured">
+              <a href="https://demo-longhai.hochiminhcity.gov.vn/vi/w/lanh-dao-dang-uy-xa-long-hai-khao-sat-cong-tac-chuan-bi-ngay-hoi-dai-doan-ket-diem-tai-ap-lo-voi.html" class="lh-news-card__media">
+                <img src="assets/img/canhquannongthonmoi.jpg" alt="Lãnh đạo Đảng ủy xã Long Hải khảo sát tại ấp Lò Vôi" class="lh-vivid-img" loading="lazy">
+              </a>
+              <div class="lh-news-card__body">
+                <span class="lh-news-card__meta">Hoạt động nổi bật • Chính trị – Xã hội</span>
+                <h3 class="lh-news-card__title">
+                  <a href="https://demo-longhai.hochiminhcity.gov.vn/vi/w/lanh-dao-dang-uy-xa-long-hai-khao-sat-cong-tac-chuan-bi-ngay-hoi-dai-doan-ket-diem-tai-ap-lo-voi.html">
+                    Lãnh đạo Đảng ủy xã Long Hải khảo sát công tác chuẩn bị Ngày hội Đại đoàn kết điểm tại ấp Lò Vôi
+                  </a>
+                </h3>
+                <p class="lh-news-card__excerpt">Đoàn công tác kiểm tra hạ tầng, cảnh quan môi trường và các hoạt động gắn kết cộng đồng dân cư trên địa bàn xã.</p>
+              </div>
+            </article>
+
+            <article class="lh-news-card">
+              <a href="https://demo-longhai.hochiminhcity.gov.vn/vi/w/long-hai-ron-rang-cac-hoat-dong-chao-mung-ngay-truyen-thong-mttq-viet-nam-va-ngay-hoi-dai-doan-ket.html" class="lh-news-card__media">
+                <img src="assets/img/hoatdongthanhnienxa.jpg" alt="Hoạt động cộng đồng xã Long Hải" class="lh-vivid-img" loading="lazy">
+              </a>
+              <div class="lh-news-card__body">
+                <span class="lh-news-card__meta">Cộng đồng • Ấp / Khu dân cư</span>
+                <h3 class="lh-news-card__title">
+                  <a href="https://demo-longhai.hochiminhcity.gov.vn/vi/w/long-hai-ron-rang-cac-hoat-dong-chao-mung-ngay-truyen-thong-mttq-viet-nam-va-ngay-hoi-dai-doan-ket.html">
+                    Long Hải rộn ràng các hoạt động chào mừng Ngày truyền thống MTTQ Việt Nam và Ngày hội Đại đoàn kết
+                  </a>
+                </h3>
+              </div>
+            </article>
+
+            <article class="lh-news-card">
+              <a href="https://demo-longhai.hochiminhcity.gov.vn/vi/w/mat-tran-xa-long-hai-tham-gia-hoi-nghi-quan-triet-cong-tac-bao-dam-an-ninh-mang.html" class="lh-news-card__media">
+                <img src="assets/img/truso.jpg" alt="Hội nghị đảm bảo an ninh mạng xã Long Hải" class="lh-vivid-img" loading="lazy">
+              </a>
+              <div class="lh-news-card__body">
+                <span class="lh-news-card__meta">Chuyển đổi số • An toàn thông tin</span>
+                <h3 class="lh-news-card__title">
+                  <a href="https://demo-longhai.hochiminhcity.gov.vn/vi/w/mat-tran-xa-long-hai-tham-gia-hoi-nghi-quan-triet-cong-tac-bao-dam-an-ninh-mang.html">
+                    Mặt trận xã Long Hải tham gia hội nghị quán triệt công tác bảo đảm an ninh mạng
+                  </a>
+                </h3>
+              </div>
+            </article>
+          </div>
+
+          <!-- Directives & Org Sidebar -->
+          <aside class="lh-directives" aria-label="Hệ thống văn bản và Tổ chức chính quyền">
+            <h3 class="lh-directives__title">Hệ thống Văn bản &amp; Chỉ đạo</h3>
+            <ul class="lh-directives__list">
+              <li class="lh-directives__item">
+                <a href="https://demo-longhai.hochiminhcity.gov.vn/vi/w/phe-duyet-phuong-an-phat-trien-he-thong-cac-co-so-kiem-inh-khi-thai-xe-mo-to-xe-gan-may-tren-ia-ban-tpho-chi-minh-1.html">
+                  Phê duyệt phương án phát triển hệ thống cơ sở kiểm định khí thải xe mô tô, xe gắn máy trên địa bàn TP.HCM
+                </a>
+                <span class="lh-directives__date">Chỉ đạo điều hành • TP. Hồ Chí Minh</span>
+              </li>
+              <li class="lh-directives__item">
+                <a href="https://demo-longhai.hochiminhcity.gov.vn/vi/w/tpho-chi-minh-ay-nhanh-tien-o-xay-dung-cac-nghi-quyet-trien-khai-luat-phat-trien-o-thi.html">
+                  TP. Hồ Chí Minh đẩy nhanh tiến độ xây dựng các nghị quyết triển khai Luật Phát triển đô thị
+                </a>
+                <span class="lh-directives__date">Chính sách – Pháp luật</span>
+              </li>
+              <li class="lh-directives__item">
+                <a href="https://demo-longhai.hochiminhcity.gov.vn/vi/w/pho-bi-thu-thuong-truc-dang-uy-xa-long-hai-lam-viec-voi-hoi-lien-hiep-phu-nu-xa.html">
+                  Phó Bí thư Thường trực Đảng ủy xã Long Hải làm việc với Hội Liên hiệp Phụ nữ xã
+                </a>
+                <span class="lh-directives__date">Tổ chức chính quyền • Đảng ủy – UBND</span>
+              </li>
+              <li class="lh-directives__item">
+                <a href="https://demo-longhai.hochiminhcity.gov.vn/vi/w/xa-long-hai-sinh-hoat-duoi-co-tuyen-truyen-ngay-van-hoa-viet-nam-24-11.html">
+                  Xã Long Hải sinh hoạt dưới cờ tuyên truyền Ngày Văn hóa Việt Nam 24/11
+                </a>
+                <span class="lh-directives__date">Văn hóa – Xã hội</span>
+              </li>
+            </ul>
+            <div style="margin-top: 16px; display: grid; gap: 8px;">
+              <a href="https://demo-longhai.hochiminhcity.gov.vn/vi/chi-dao-dieu-hanh.html" class="lh-btn lh-btn--outline" style="width: 100%;">Xem tất cả văn bản điều hành →</a>
+              <a href="https://demo-longhai.hochiminhcity.gov.vn/vi/gioi-thieu.html" class="lh-btn lh-btn--outline" style="width: 100%;">Tổ chức chính quyền Xã Long Hải →</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. BẢN SẮC ĐỊA PHƯƠNG & ĐA PHƯƠNG TIỆN (DARK COASTAL BAND - SẮC NÉT Á ĐÔNG) -->
+    <section class="lh-section lh-section--coastal" id="ban-sac-dia-phuong">
+      <div class="lh-container">
+        <div class="lh-section__head">
+          <div>
+            <p class="lh-section__eyebrow">Đặc thù xứ biển &amp; Đa phương tiện</p>
+            <h2 class="lh-section__title">Long Hải – Biển xanh, Văn hóa &amp; Phát triển bền vững</h2>
+          </div>
+          <a href="https://demo-longhai.hochiminhcity.gov.vn/vi/gioi-thieu.html" class="lh-more-link">Giới thiệu chi tiết Xã Long Hải →</a>
+        </div>
+
+        <div class="lh-identity-grid">
+          <a href="https://demo-longhai.hochiminhcity.gov.vn/vi/gioi-thieu.html" class="lh-identity-card">
+            <img src="assets/img/hero-2.webp" alt="Di tích lịch sử văn hóa Dinh Cô" class="lh-vivid-img" loading="lazy">
+            <div class="lh-identity-card__overlay">
+              <span class="lh-identity-card__tag">Di tích – Lễ hội</span>
+              <h3 class="lh-identity-card__title">Dinh Cô Long Hải</h3>
+            </div>
+          </a>
+          <a href="https://demo-longhai.hochiminhcity.gov.vn/vi/kinh-te-tai-chinh.html" class="lh-identity-card">
+            <img src="assets/img/ngudanvuonkhoi.webp" alt="Ngư dân Long Hải vươn khơi bám biển" class="lh-vivid-img" loading="lazy">
+            <div class="lh-identity-card__overlay">
+              <span class="lh-identity-card__tag">Kinh tế biển</span>
+              <h3 class="lh-identity-card__title">Nghề cá &amp; Hậu cần thủy sản</h3>
+            </div>
+          </a>
+          <a href="https://demo-longhai.hochiminhcity.gov.vn/vi/gioi-thieu.html" class="lh-identity-card">
+            <img src="assets/img/langnghenuocmam.jpg" alt="Làng nghề nước mắm truyền thống Long Hải" class="lh-vivid-img" loading="lazy">
+            <div class="lh-identity-card__overlay">
+              <span class="lh-identity-card__tag">Làng nghề truyền thống</span>
+              <h3 class="lh-identity-card__title">Nước mắm &amp; Ẩm thực biển</h3>
+            </div>
+          </a>
+          <a href="https://demo-longhai.hochiminhcity.gov.vn/vi/gioi-thieu.html" class="lh-identity-card">
+            <img src="assets/img/hero-3.webp" alt="Cung đường ven biển Long Hải" class="lh-vivid-img" loading="lazy">
+            <div class="lh-identity-card__overlay">
+              <span class="lh-identity-card__tag">Du lịch – Môi trường</span>
+              <h3 class="lh-identity-card__title">Bờ biển xanh &amp; Nông thôn mới</h3>
+            </div>
+          </a>
+        </div>
+
+        <!-- Infographic Stats & Map -->
+        <div class="lh-stats-map">
+          <div class="lh-stats-box">
+            <div>
+              <h3 style="margin:0; font-size:1.1875rem; color:#FFFFFF;">Thông tin tổng quan địa bàn</h3>
+              <p style="margin:4px 0 0; font-size:0.875rem; color:#CBD5E1;">Số liệu tổng hợp phục vụ tra cứu nhanh của công dân và nhà đầu tư.</p>
+              <div class="lh-stats-grid">
+                <div class="lh-stat">
+                  <div class="lh-stat__num">Trực thuộc TP.HCM</div>
+                  <div class="lh-stat__label">Đơn vị hành chính mới từ 2025</div>
+                </div>
+                <div class="lh-stat">
+                  <div class="lh-stat__num">100% TTHC</div>
+                  <div class="lh-stat__label">Tiếp nhận qua xalonghai.vn</div>
+                </div>
+                <div class="lh-stat">
+                  <div class="lh-stat__num">4 Trụ cột</div>
+                  <div class="lh-stat__label">Biển • Nghề cá • Du lịch • Văn hóa</div>
+                </div>
+                <div class="lh-stat">
+                  <div class="lh-stat__num">0254 3861 234</div>
+                  <div class="lh-stat__label">Đường dây nóng Bộ phận Một cửa</div>
+                </div>
+              </div>
+            </div>
+            <p class="lh-source-note">Nguồn: Cổng TTĐT UBND Xã Long Hải • Cập nhật: Tháng 12/2026.</p>
+          </div>
+
+          <div class="lh-map-box">
+            <img src="assets/img/vitridialy.png" alt="Bản đồ vị trí địa lý Xã Long Hải" class="lh-map-box__img lh-vivid-img" loading="lazy">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+              <div>
+                <strong style="font-size:0.9375rem; color:var(--lh-navy);">Trụ sở UBND Xã Long Hải</strong>
+                <div style="font-size:0.8125rem; color:var(--lh-text-muted);">Số 45, Hương lộ 5, ấp Phước Lợi, xã Long Hải, TP.HCM</div>
+              </div>
+              <a href="https://demo-longhai.hochiminhcity.gov.vn/vi/trang-lien-he.html" class="lh-btn lh-btn--outline" style="padding:7px 14px; font-size:0.8125rem;">Chỉ đường →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. HUB CÔNG KHAI – MINH BẠCH -->
+    <section class="lh-section lh-section--alt" id="cong-khai-minh-bach">
+      <div class="lh-container">
+        <div class="lh-section__head">
+          <div>
+            <p class="lh-section__eyebrow">Tuân thủ Nghị định 42/2022/NĐ-CP</p>
+            <h2 class="lh-section__title">Hub Công khai – Minh bạch</h2>
+          </div>
+          <a href="https://demo-longhai.hochiminhcity.gov.vn/vi/danh-m%E1%BB%A5c-th%C3%B4ng-tin-c%C3%B4ng-khai.html" class="lh-more-link">Toàn bộ danh mục công khai →</a>
+        </div>
+
+        <div class="lh-tabs" role="tablist" aria-label="Nhóm thông tin công khai">
+          <button type="button" class="lh-tab is-active" role="tab" aria-selected="true" data-tab="tab-ngansach">Công khai Ngân sách</button>
+          <button type="button" class="lh-tab" role="tab" aria-selected="false" data-tab="tab-taisan">Tài sản công</button>
+          <button type="button" class="lh-tab" role="tab" aria-selected="false" data-tab="tab-dauthau">Đấu thầu – Mua sắm công</button>
+          <button type="button" class="lh-tab" role="tab" aria-selected="false" data-tab="tab-duan">Dự án &amp; Quy hoạch</button>
+        </div>
+
+        <div class="lh-tab-panel is-active" id="tab-ngansach" role="tabpanel">
+          <ul class="lh-doc-list">
+            <li class="lh-doc-item">
+              <span class="lh-doc-item__name">Công khai dự toán &amp; quyết toán ngân sách xã Long Hải</span>
+              <a href="https://demo-longhai.hochiminhcity.gov.vn/vi/danh-m%E1%BB%A5c-th%C3%B4ng-tin-c%C3%B4ng-khai.html" class="lh-doc-item__badge">Xem chi tiết →</a>
+            </li>
+            <li class="lh-doc-item">
+              <span class="lh-doc-item__name">Báo cáo tình hình thực hiện thu chi ngân sách định kỳ</span>
+              <a href="https://demo-longhai.hochiminhcity.gov.vn/vi/kinh-te-tai-chinh.html" class="lh-doc-item__badge">Xem chi tiết →</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="lh-tab-panel" id="tab-taisan" role="tabpanel">
+          <ul class="lh-doc-list">
+            <li class="lh-doc-item">
+              <span class="lh-doc-item__name">Danh mục quản lý, sử dụng tài sản công tại cơ quan UBND xã</span>
+              <a href="https://demo-longhai.hochiminhcity.gov.vn/vi/danh-m%E1%BB%A5c-th%C3%B4ng-tin-c%C3%B4ng-khai.html" class="lh-doc-item__badge">Xem chi tiết →</a>
+            </li>
+            <li class="lh-doc-item">
+              <span class="lh-doc-item__name">Quy chế quản lý tài sản công &amp; tiếp nhận thông tin</span>
+              <a href="https://demo-longhai.hochiminhcity.gov.vn/vi/tiep-can-thong-tin.html" class="lh-doc-item__badge">Xem chi tiết →</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="lh-tab-panel" id="tab-dauthau" role="tabpanel">
+          <ul class="lh-doc-list">
+            <li class="lh-doc-item">
+              <span class="lh-doc-item__name">Thông báo mời thầu, kết quả lựa chọn nhà thầu tại xã Long Hải</span>
+              <a href="https://demo-longhai.hochiminhcity.gov.vn/vi/danh-m%E1%BB%A5c-th%C3%B4ng-tin-c%C3%B4ng-khai.html" class="lh-doc-item__badge">Xem chi tiết →</a>
+            </li>
+            <li class="lh-doc-item">
+              <span class="lh-doc-item__name">Kế hoạch mua sắm công phục vụ hạ tầng nông thôn mới</span>
+              <a href="https://demo-longhai.hochiminhcity.gov.vn/vi/kinh-te-tai-chinh.html" class="lh-doc-item__badge">Xem chi tiết →</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="lh-tab-panel" id="tab-duan" role="tabpanel">
+          <ul class="lh-doc-list">
+            <li class="lh-doc-item">
+              <span class="lh-doc-item__name">Danh mục dự án, hạng mục đầu tư công trên địa bàn xã</span>
+              <a href="https://demo-longhai.hochiminhcity.gov.vn/vi/danh-m%E1%BB%A5c-th%C3%B4ng-tin-c%C3%B4ng-khai.html" class="lh-doc-item__badge">Xem chi tiết →</a>
+            </li>
+            <li class="lh-doc-item">
+              <span class="lh-doc-item__name">Thông tin quy hoạch đất đai, xây dựng và môi trường</span>
+              <a href="https://demo-longhai.hochiminhcity.gov.vn/vi/dat-dai-xay-dung-moi-truong.html" class="lh-doc-item__badge">Xem chi tiết →</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. PHẢN ÁNH, KIẾN NGHỊ & THĂM DÒ Ý KIẾN (TUÂN THỦ CHỨC NĂNG THÀNH PHỐ) -->
+    <section class="lh-section" id="phan-anh-kien-nghi">
+      <div class="lh-container">
+        <div class="lh-section__head">
+          <div>
+            <p class="lh-section__eyebrow">Kênh tương tác số</p>
+            <h2 class="lh-section__title">Phản ánh, Kiến nghị &amp; Thăm dò ý kiến người dân</h2>
+          </div>
+          <a href="https://1022.tphcm.gov.vn/" target="_blank" rel="noopener noreferrer" class="lh-more-link">Liên thông Cổng 1022 TP.HCM ↗</a>
+        </div>
+
+        <div class="lh-feedback-grid">
+          <div class="lh-card-panel">
+            <h3 style="margin:0 0 12px; color:var(--lh-navy);">Gửi phản ánh / Kiến nghị trực tuyến</h3>
+            <form class="lh-form-grid" id="lh-feedback-form">
+              <div class="lh-form-row">
+                <div class="lh-field">
+                  <label for="fb-name">Họ và tên *</label>
+                  <input type="text" id="fb-name" placeholder="Nguyễn Văn A" required>
+                </div>
+                <div class="lh-field">
+                  <label for="fb-phone">Số điện thoại (được bảo mật) *</label>
+                  <input type="tel" id="fb-phone" placeholder="09xx xxx xxx" required>
+                </div>
+              </div>
+              <div class="lh-field">
+                <label for="fb-topic">Lĩnh vực phản ánh *</label>
+                <select id="fb-topic">
+                  <option>Thủ tục hành chính (xalonghai.vn)</option>
+                  <option>Đất đai – Xây dựng – Trật tự đô thị</option>
+                  <option>Vệ sinh môi trường – Hạ tầng giao thông</option>
+                  <option>An ninh trật tự – Du lịch biển</option>
+                </select>
+              </div>
+              <div class="lh-field">
+                <label for="fb-content">Nội dung kiến nghị *</label>
+                <textarea id="fb-content" rows="3" placeholder="Mô tả ngắn gọn vấn đề và địa điểm..." required></textarea>
+              </div>
+              <div class="lh-privacy-note">
+                <svg class="lh-icon" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;margin-top:2px;color:var(--lh-royal);"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <span><strong>Bảo vệ dữ liệu cá nhân (Nghị định 13/2023/NĐ-CP):</strong> Số điện thoại và thông tin định danh của công dân được mã hóa, chỉ dùng để thông báo kết quả và không hiển thị công khai.</span>
+              </div>
+              <button type="submit" class="lh-btn lh-btn--accent">Gửi phản ánh &amp; Nhận mã theo dõi</button>
+            </form>
+          </div>
+
+          <div class="lh-card-panel">
+            <h3 style="margin:0 0 12px; color:var(--lh-navy);">Tra cứu tiến độ xử lý phản ánh</h3>
+            <div style="display:flex; gap:8px; margin-bottom:14px;">
+              <input type="text" id="lh-track-input" value="LH-2026-0108" placeholder="Nhập mã tiếp nhận (VD: LH-2026-0108)" style="flex:1; padding:10px 12px; border:1.5px solid var(--lh-border-strong); border-radius:6px;">
+              <button type="button" id="lh-track-btn" class="lh-btn lh-btn--outline">Tra cứu</button>
+            </div>
+
+            <div id="lh-track-result" style="background:#F1F5F9; padding:16px; border-radius:8px; border:1px solid var(--lh-border);">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                <strong style="color:var(--lh-royal);">Mã hồ sơ: <span id="track-code">LH-2026-0108</span></strong>
+                <span style="font-size:0.75rem; font-weight:700; color:#FFFFFF; background:var(--lh-royal); padding:4px 12px; border-radius:999px;" id="track-badge">Đang xác minh</span>
+              </div>
+              <p style="margin:8px 0 0; font-size:0.875rem; color:var(--lh-text-muted);" id="track-desc">
+                Nội dung: Đề nghị kiểm tra hệ thống đèn chiếu sáng tuyến Hương lộ 5, đoạn gần ấp Phước Lợi. (Người gửi: N.V.A – đã ẩn thông tin cá nhân)
+              </p>
+
+              <div class="lh-stepper" aria-label="Tiến độ 4 bước">
+                <div class="lh-step is-done">1. Đã tiếp nhận</div>
+                <div class="lh-step is-current" id="step-2">2. Đang xác minh</div>
+                <div class="lh-step" id="step-3">3. Đã phản hồi</div>
+                <div class="lh-step" id="step-4">4. Hoàn tất</div>
+              </div>
+              <div style="font-size:0.8125rem; color:var(--lh-text-muted); font-weight:500;">Đơn vị phụ trách: Tổ Hạ tầng – Môi trường UBND Xã Long Hải</div>
+            </div>
+
+            <!-- Thăm dò ý kiến người dân (Chức năng chuẩn TP.HCM) -->
+            <div class="lh-poll">
+              <h4 style="margin:0 0 8px; font-size:0.9375rem; color:var(--lh-navy);">Thăm dò ý kiến: Mức độ hài lòng với Dịch vụ công Xã Long Hải?</h4>
+              <form id="lh-poll-form">
+                <label class="lh-poll__opt"><input type="radio" name="poll" value="Rất hài lòng" checked> Rất hài lòng</label>
+                <label class="lh-poll__opt"><input type="radio" name="poll" value="Hài lòng"> Hài lòng</label>
+                <label class="lh-poll__opt"><input type="radio" name="poll" value="Cần cải thiện thêm"> Cần cải thiện thêm</label>
+                <div style="display:flex; align-items:center; gap:12px; margin-top:8px;">
+                  <button type="submit" class="lh-btn lh-btn--outline" style="padding:6px 14px; min-height:36px; font-size:0.8125rem;">Gửi đánh giá</button>
+                  <span id="lh-poll-msg" style="font-size:0.8125rem; color:#065F46; font-weight:600;"></span>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 11. FOOTER CHUẨN HÓA + THỐNG KÊ TRUY CẬP -->
+  <footer class="lh-footer">
+    <div class="lh-container">
+      <div class="lh-footer__grid">
+        <div>
+          <div class="lh-footer__brand">
+            <img src="assets/img/logo-footer.png" alt="Logo UBND Xã Long Hải">
+            <div>
+              <h2 class="lh-footer__title">TRANG THÔNG TIN ĐIỆN TỬ XÃ LONG HẢI</h2>
+              <div style="font-size:0.8125rem; color:#CBD5E1;">Ủy ban nhân dân Thành phố Hồ Chí Minh</div>
+            </div>
+          </div>
+          <ul class="lh-footer__list">
+            <li><strong>Trưởng Ban biên tập:</strong> Lãnh đạo UBND Xã Long Hải (cập nhật theo quyết định phân công)</li>
+            <li><strong>Địa chỉ:</strong> Số 45, Hương lộ 5, ấp Phước Lợi, xã Long Hải, Thành phố Hồ Chí Minh</li>
+            <li><strong>Điện thoại:</strong> 0254 3861 234 • <strong>Email:</strong> longhai@tphcm.gov.vn</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 style="margin:0 0 12px; font-size:0.9375rem; color:#fff;">Liên kết hệ thống</h3>
+          <ul class="lh-footer__list">
+            <li><a href="https://xalonghai.vn/" target="_blank" rel="noopener noreferrer">Cổng Dịch vụ công Xã Long Hải (xalonghai.vn) ↗</a></li>
+            <li><a href="https://dichvucong.gov.vn/" target="_blank" rel="noopener noreferrer">Cổng Dịch vụ công Quốc gia ↗</a></li>
+            <li><a href="https://hochiminhcity.gov.vn/" target="_blank" rel="noopener noreferrer">Cổng TTĐT TP. Hồ Chí Minh ↗</a></li>
+            <li><a href="https://demo-longhai.hochiminhcity.gov.vn/vi/web/xa-long-hai/so-do-trang.html">Sơ đồ trang thông tin</a></li>
+          </ul>
+        </div>
+
+        <div style="display:flex; flex-direction:column; align-items:flex-start; gap:12px;">
+          <h3 style="margin:0; font-size:0.9375rem; color:#fff;">Tín nhiệm mạng &amp; Thống kê</h3>
+          <img src="assets/img/ncsc-new.png" alt="Chứng nhận Tín nhiệm mạng NCSC" style="height:54px; width:auto;">
+          <div class="lh-visit-counter">
+            <span>Đang truy cập: <strong>48</strong></span>
+            <span>•</span>
+            <span>Tổng lượt: <strong>128.450</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lh-footer__bottom">
+        <span>© 2026 Trang Thông tin Điện tử Xã Long Hải, TP. Hồ Chí Minh.</span>
+        <span>Phiên bản đề xuất nâng cấp (longhaidemo) • Menu 2 cấp &amp; Sắc nét Á Đông.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Mobile Nav Drawer
+      var navToggle = document.getElementById('lh-nav-toggle');
+      var navList = document.getElementById('lh-nav-list');
+      if (navToggle && navList) {
+        navToggle.addEventListener('click', function () {
+          var isOpen = navList.classList.toggle('is-open');
+          navToggle.setAttribute('aria-expanded', String(isOpen));
+        });
+      }
+
+      // Mobile 2-Level Accordion Submenu
+      var subParents = document.querySelectorAll('.lh-nav__item--has-sub > .lh-nav__link');
+      subParents.forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          if (window.innerWidth <= 991.98) {
+            e.preventDefault();
+            var parent = link.parentElement;
+            var isOpen = parent.classList.toggle('is-open');
+            link.setAttribute('aria-expanded', String(isOpen));
+          }
+        });
+      });
+
+      // Hero Slider
+      var slides = document.querySelectorAll('.lh-hero__slide');
+      var dots = document.querySelectorAll('.lh-hero__dot');
+      var current = 0;
+      function goSlide(idx) {
+        slides.forEach(function (s, i) { s.classList.toggle('is-active', i === idx); });
+        dots.forEach(function (d, i) { d.classList.toggle('is-active', i === idx); });
+        current = idx;
+      }
+      dots.forEach(function (dot) {
+        dot.addEventListener('click', function () {
+          goSlide(Number(dot.getAttribute('data-slide')));
+        });
+      });
+      setInterval(function () {
+        goSlide((current + 1) % slides.length);
+      }, 6000);
+
+      // Font Size Controls
+      var baseSize = 16;
+      function setBaseFont(px) {
+        baseSize = Math.min(20, Math.max(14, px));
+        document.documentElement.style.setProperty('--lh-base-size', baseSize + 'px');
+      }
+      document.getElementById('btn-font-inc').addEventListener('click', function () { setBaseFont(baseSize + 1); });
+      document.getElementById('btn-font-dec').addEventListener('click', function () { setBaseFont(baseSize - 1); });
+      document.getElementById('btn-font-reset').addEventListener('click', function () { setBaseFont(16); });
+
+      // Field-Filtered Search
+      var searchForm = document.getElementById('lh-search-form');
+      if (searchForm) {
+        searchForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var scope = document.getElementById('lh-search-scope').value;
+          var q = document.getElementById('lh-search-query').value.trim();
+          if (scope === 'tthc') {
+            window.open('https://xalonghai.vn/?q=' + encodeURIComponent(q), '_blank', 'noopener');
+          } else {
+            var map = {
+              'all': 'https://demo-longhai.hochiminhcity.gov.vn/vi/tin-t%E1%BB%A9c-s%E1%BB%B1-ki%C3%AAn.html',
+              'dat-dai': 'https://demo-longhai.hochiminhcity.gov.vn/vi/dat-dai-xay-dung-moi-truong.html',
+              'tu-phap': 'https://demo-longhai.hochiminhcity.gov.vn/vi/thu-tuc-hanh-chinh.html',
+              'kinh-te': 'https://demo-longhai.hochiminhcity.gov.vn/vi/kinh-te-tai-chinh.html',
+              'van-hoa': 'https://demo-longhai.hochiminhcity.gov.vn/vi/chinh-tri-xa-hoi.html'
+            };
+            window.location.href = map[scope] || 'https://demo-longhai.hochiminhcity.gov.vn/vi/tin-t%E1%BB%A9c-s%E1%BB%B1-ki%C3%AAn.html';
+          }
+        });
+      }
+
+      // Transparency Hub Tabs
+      var tabs = document.querySelectorAll('.lh-tab');
+      var panels = document.querySelectorAll('.lh-tab-panel');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var targetId = tab.getAttribute('data-tab');
+          tabs.forEach(function (t) {
+            t.classList.remove('is-active');
+            t.setAttribute('aria-selected', 'false');
+          });
+          panels.forEach(function (p) { p.classList.remove('is-active'); });
+          tab.classList.add('is-active');
+          tab.setAttribute('aria-selected', 'true');
+          var target = document.getElementById(targetId);
+          if (target) target.classList.add('is-active');
+        });
+      });
+
+      // Feedback & Tracking
+      var fbForm = document.getElementById('lh-feedback-form');
+      if (fbForm) {
+        fbForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var code = 'LH-2026-' + Math.floor(1000 + Math.random() * 9000);
+          var topic = document.getElementById('fb-topic').value;
+          var content = document.getElementById('fb-content').value.trim();
+          document.getElementById('lh-track-input').value = code;
+          document.getElementById('track-code').textContent = code;
+          document.getElementById('track-badge').textContent = 'Đã tiếp nhận';
+          document.getElementById('track-desc').textContent = 'Lĩnh vực: ' + topic + ' — ' + content + ' (Thông tin định danh đã được mã hóa bảo vệ)';
+          document.getElementById('step-2').className = 'lh-step';
+          document.getElementById('step-3').className = 'lh-step';
+          document.getElementById('step-4').className = 'lh-step';
+          document.getElementById('lh-track-result').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      }
+
+      document.getElementById('lh-track-btn').addEventListener('click', function () {
+        var code = document.getElementById('lh-track-input').value.trim() || 'LH-2026-0108';
+        document.getElementById('track-code').textContent = code;
+        document.getElementById('track-badge').textContent = 'Đang xác minh';
+        document.getElementById('step-2').className = 'lh-step is-current';
+      });
+
+      // Poll Submit
+      var pollForm = document.getElementById('lh-poll-form');
+      if (pollForm) {
+        pollForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var checked = pollForm.querySelector('input[name="poll"]:checked');
+          document.getElementById('lh-poll-msg').textContent = '✓ Đã ghi nhận ý kiến "' + (checked ? checked.value : '') + '"!';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
